@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "x402-paid-tool-mcp",
+  "compatibility_date": "2026-03-18",
+  "compatibility_flags": ["nodejs_compat"],
+  "main": "src/server.ts",
+
+  "durable_objects": {
+    "bindings": [
+      { "class_name": "ProtocolMCP", "name": "PROTOCOL_MCP" }
+    ]
+  },
+
+  "migrations": [
+    { "new_sqlite_classes": ["ProtocolMCP"], "tag": "v1" }
+  ],
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "x402-protocol-db",
+      "database_id": "a5e8073a-b99f-4cbf-a5a6-9393ac50f22f"
+    }
+  ]
+}

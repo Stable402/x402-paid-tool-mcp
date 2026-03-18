@@ -1,0 +1,25 @@
+{
+  "name": "x402-paid-tool-mcp",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:create": "wrangler d1 create x402-protocol-db",
+    "db:seed": "wrangler d1 execute x402-protocol-db --local --file=./src/schema.sql",
+    "db:seed:remote": "wrangler d1 execute x402-protocol-db --remote --file=./src/schema.sql"
+  },
+  "dependencies": {
+    "agents": "^0.7.7",
+    "@x402/core": "^2.7.0",
+    "@x402/evm": "^2.7.0",
+    "viem": "^2.47.1",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250313.0",
+    "typescript": "^5.8.0",
+    "wrangler": "^4.74.0"
+  }
+}
